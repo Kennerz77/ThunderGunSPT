@@ -69,14 +69,6 @@ Delete `BepInEx\plugins\Thundergun\` and `SPT_Runtime\user\mods\Thundergun\`. Yo
 ## Credits
 
 - **Thundergun and its sounds:** third-party game assets, exported with Greyhound. This is a free, non-commercial fan mod; all third-party assets belong to their respective owners.
-- **TheAllNightFall's Thundergun port for the mod tools.** This mod uses two things from it: its sound set (the shot and the reload, reload-beep and ammo-eject sounds) and its arms rig (the skeleton the first-person animations are retargeted onto). The port's own credits, as it lists them:
-  - TheAllNightFall: setting up the weapon files, animations, sounds and textures, and rigging the animations
-  - Humphrey: ripping the models and animations
-  - prov3ntus: helping make the partial reload animation
-  - slimey: animation help and advice
-  - MJPW: the Pack-a-Punch camo mask and the ammo light counter
-  - Collie and Aszry: the Maya rig used for some of the animations
-  - The original developers: the weapon models and animations (2010)
 - **Hideout Uncensored** by trappuss ([page](https://sp-mod.com/mod/3167/hideout-uncensored), [GitHub](https://github.com/trappuss/SPT-Mods-Release)): holding the gun anywhere in the hideout, beyond the shooting range. Required; not included, install it separately.
 - Made by Kenner.
 
