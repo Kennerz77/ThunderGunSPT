@@ -272,7 +272,29 @@ namespace Thundergun
         /// profile's gun, the one that actually fires); the prefab's item may be the original, which never changes.
         /// The hands win.
         /// </summary>
-        public Weapon ShownWeapon() => HeldWeapon() ?? (_prefab != null ? WeaponData(_prefab) : null);
+
+        // ---------- A preview (another mod's: SPZombies' weapon mastery viewer, user 2026-11-26) ----------
+        // A copy of the model with no game parts on it: the item and its look are given, not read from the game
+
+        internal Weapon PreviewWeapon;
+        internal bool PreviewUpgraded;
+
+        /// <summary>
+        /// Puts this gun's view on a display copy of its model (no WeaponPrefab, nothing in anyone's hands), showing
+        /// <paramref name="item"/> as plain or Pack-a-Punched: its glow and idle effects, full of charge.
+        /// </summary>
+        public static void Preview(GameObject model, Item item, bool upgraded)
+        {
+            if (model == null)
+                return;
+            Animator animator = model.GetComponentInChildren<Animator>(true);
+            GameObject host = animator != null ? animator.gameObject : model;
+            ThundergunView view = host.GetComponent<ThundergunView>() ?? host.AddComponent<ThundergunView>();
+            view.PreviewWeapon = item as Weapon;
+            view.PreviewUpgraded = upgraded;
+        }
+
+        public Weapon ShownWeapon() => PreviewWeapon ?? HeldWeapon() ?? (_prefab != null ? WeaponData(_prefab) : null);
 
         private void Update()
         {
@@ -299,11 +321,12 @@ namespace Thundergun
 
             // Powered: charges in, not mid-reload, and past the tech beep (warm rises over it)
             bool reloading = Reloading();
-            int charges = reloading ? 0 : ThundergunCharges.Count(weapon);
+            // A preview is shown full
+            int charges = reloading ? 0 : PreviewWeapon != null ? 99 : ThundergunCharges.Count(weapon);
             float warm = held != null ? ThundergunCharges.LightLevel(held) : 1f;
             bool powered = charges > 0 && warm > 0f;
-            bool infused = ThundergunPaP.IsInfused(weapon);
-            _origins = infused && ThundergunPaP.IsOrigins(weapon);
+            bool infused = PreviewWeapon != null ? PreviewUpgraded : ThundergunPaP.IsInfused(weapon);
+            _origins = infused && PreviewWeapon == null && ThundergunPaP.IsOrigins(weapon);
             ApplyOriginsLook();
             int capacity = infused ? ThundergunCharges.ZeusCharges : ThundergunCharges.PlainCharges;
             // The original's orange section glow; the Zeus Cannon's carries a purple tint through it

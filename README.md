@@ -2,7 +2,7 @@
 
 The **Thundergun** from classic zombies, in SPT. The HD model with its real first-person animations, a blast of air that kills everything in front of you and throws the bodies, and a chalk wall buy in your hideout to get it.
 
-Version 1.2.0, for **SPT 4.1.6**. Made by **Kenner**.
+Version 1.2.1, for **SPT 4.1.6**. Made by **Kenner**.
 
 **Dr K's SPZombies:** this mod is part of Kenner's zombies mode for SPT (round-based classic-style zombies, solo or co-op with Fika). On its own it works exactly as before.
 
@@ -74,6 +74,7 @@ Delete `BepInEx\plugins\Thundergun\` and `SPT_Runtime\user\mods\Thundergun\`. Yo
 
 ## Changelog
 
+- **1.2.1:** the wall buy prompt aims right with render scaling (DLSS, FSR, resampling); the Thundergun and Zeus Cannon show properly in Dr K's SPZombies' menus.
 - **1.2.0:** a stronger, cleaner blast; it powers up as it's drawn; in Fika co-op other players see your charges and lights; the Zeus Cannon's camo is finer and its lamp lights up; a one-time choice to keep it for the zombies mode only; the F12 menu is trimmed to Size and the volumes; part of Dr K's SPZombies.
 - **1.1.1:** a Size option in F12. Default is smaller and sits lower, so it blocks less of your view, with the menu character holding it to match. Large is the old size.
 - **1.1.0:** the Thundergun and its cartridges only come from the wall buy and the ammo case (never flea, traders, loot, bots or daily rewards); every cartridge loaded into the Zeus Cannon gets its four charges, also after a restart; the Zeus Cannon's lights stay orange (deeper and redder); camo on the body, tubes and cartridge but not the stock, control box or wires; Origins camo support with blue lights and its own inventory picture; no Pack-a-Punch shot tail over the blast. Needs PaP Hideout Module 2.0.0 or newer for the Pack-a-Punch features.
