@@ -74,6 +74,7 @@ Delete `BepInEx\plugins\Thundergun\` and `SPT_Runtime\user\mods\Thundergun\`. Yo
 
 ## Changelog
 
+- **1.2.2:** no longer looks pale and washed out on zombies maps, and no more bright glow on its top; a Fika headless server no longer gets the first-start window.
 - **1.2.1:** the wall buy prompt aims right with render scaling (DLSS, FSR, resampling); the Thundergun and Zeus Cannon show properly in Dr K's SPZombies' menus.
 - **1.2.0:** a stronger, cleaner blast; it powers up as it's drawn; in Fika co-op other players see your charges and lights; the Zeus Cannon's camo is finer and its lamp lights up; a one-time choice to keep it for the zombies mode only; the F12 menu is trimmed to Size and the volumes; part of Dr K's SPZombies.
 - **1.1.1:** a Size option in F12. Default is smaller and sits lower, so it blocks less of your view, with the menu character holding it to match. Large is the old size.

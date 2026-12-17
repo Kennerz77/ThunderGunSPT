@@ -315,6 +315,7 @@ namespace Thundergun
                     _primed = false;
             }
 
+            DimReflections();
             ShowDrums(weapon.GetCurrentMagazine() != null, held != null);
             if (held != null)
                 TrackArming(held);
@@ -404,6 +405,46 @@ namespace Thundergun
             if (state != _lastState && EndStates.Contains(state) && canister != null)
                 ThundergunCharges.ArmAfterBeep(weapon.Id, ThundergunCharges.BeepStart);
             _lastState = state;
+        }
+
+        // ---------- Reflections on zombies maps ----------
+
+        // Zombies maps light Unity-shader guns with one bright reflection cube at full strength (the zombies mod's
+        // "Ambient reflections"). The Thundergun is bare metal (dark colour, bright spec maps), so it mirrored that cube
+        // and its barrel went pale blue-white (user, 2026-12-15). Its own probe, the same cube made dimmer, sits over it
+        // there; elsewhere nothing changes. Found only through Unity's RenderSettings: no other mod is read or touched.
+        private ReflectionProbe _probe;
+        private const float ProbeShare = 0.35f;
+
+        private static bool SceneLit => RenderSettings.reflectionIntensity > 0.05f && RenderSettings.customReflectionTexture != null;
+
+        private void DimReflections()
+        {
+            bool lit = SceneLit;
+            if (!lit)
+            {
+                if (_probe != null && _probe.enabled)
+                    _probe.enabled = false;
+                return;
+            }
+            if (_probe == null)
+            {
+                var go = new GameObject("tg_reflections");
+                go.transform.SetParent(transform, false);
+                _probe = go.AddComponent<ReflectionProbe>();
+                _probe.mode = UnityEngine.Rendering.ReflectionProbeMode.Custom;
+                _probe.size = new Vector3(3f, 3f, 3f);
+                _probe.boxProjection = false;
+                _probe.blendDistance = 0f;
+                _probe.importance = 100;
+                foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+                    if (r.reflectionProbeUsage == UnityEngine.Rendering.ReflectionProbeUsage.Off)
+                        r.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.BlendProbes;
+                ThundergunPlugin.Log.LogInfo($"Thundergun: its own dimmer reflections on this lit map ({ProbeShare:0.00} of the map's)");
+            }
+            _probe.customBakedTexture = RenderSettings.customReflectionTexture;
+            _probe.intensity = RenderSettings.reflectionIntensity * ProbeShare;
+            _probe.enabled = true;
         }
 
         // ---------- Bulbs ----------
@@ -498,7 +539,8 @@ namespace Thundergun
         private static readonly Color BulbOrange = new Color(1f, 0.35f, 0.08f);
         private static readonly Color BulbZeus = new Color(1f, 0.35f, 0.08f);
         private static readonly Color BulbBlue = new Color(0.3f, 0.65f, 1f);
-        private const float BulbIntensity = 3.5f;
+        // 3.5 burnt the dome and the gauge box's top out to white on a dim map, as if a lamp hung over the gun (user, 2026-12-14)
+        private const float BulbIntensity = 0.7f;
         private const float BulbRange = 0.16f;
 
         private void SetBulb(int bulb, float level, bool infused, bool inHands)

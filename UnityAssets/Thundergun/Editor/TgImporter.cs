@@ -1058,7 +1058,7 @@ namespace Thundergun.Editor
             {
                 // A small glowing part (the lamp at the drum's hub): orange, blue on an Origins gun (the client sets that)
                 mat.color = new Color(1f, 0.5f, 0.12f);
-                SetEmission(mat, null, new Color(1f, 0.45f, 0.1f) * 1.4f);
+                SetEmission(mat, null, new Color(1f, 0.45f, 0.1f) * 0.8f);
             }
             else
             {
@@ -1074,7 +1074,7 @@ namespace Thundergun.Editor
                 string spec = FindBySuffix(folder, "_s.png");
                 if (spec != null)
                 {
-                    mat.SetTexture("_SpecGlossMap", BuildSpecGloss(spec, FindBySuffix(folder, "_g.png")));
+                    mat.SetTexture("_SpecGlossMap", BuildSpecGloss(spec, FindBySuffix(folder, "_g.png"), HdSpec));
                     mat.SetFloat("_GlossMapScale", 1f);
                     mat.EnableKeyword("_SPECGLOSSMAP");
                 }
@@ -1085,7 +1085,7 @@ namespace Thundergun.Editor
                 // Glowing details (the gauge's backlight, the lens, the knob) come from the original's emissive maps
                 string emissive = FindBySuffix(folder, "_e.png");
                 if (emissive != null)
-                    SetEmission(mat, ImportEmissive(emissive), Color.white * 1.6f);
+                    SetEmission(mat, ImportEmissive(emissive), Color.white * 0.8f); // 1.6 bloomed to white on a dim map
 
                 // The drum's ring grille is a mesh with holes (the colour map's alpha): cut out, so the glowing
                 // sections behind it show through as in the original
@@ -1247,9 +1247,13 @@ namespace Thundergun.Editor
         }
 
         /// <summary>Standard (Specular setup) reads smoothness from the specular map's alpha, so pack _g into _s.a.</summary>
-        private static Texture2D BuildSpecGloss(string specSource, string glossSource)
+        // The HD model's specular is half again the other wonder weapons' (85 to 131 of 255, the Mark II's is 74): where a
+        // map has ambient light to mirror, its metal came out pale next to them (user, 2026-12-14)
+        private const float HdSpec = 0.8f;
+
+        private static Texture2D BuildSpecGloss(string specSource, string glossSource, float specScale = 1f)
         {
-            string assetPath = $"{TgPaths.Textures}/{Path.GetFileNameWithoutExtension(specSource).Replace("&", "_").Replace("$", "_").Replace("~", "_")}_sg.png";
+            string assetPath = $"{TgPaths.Textures}/{Path.GetFileNameWithoutExtension(specSource).Replace("&", "_").Replace("$", "_").Replace("~", "_")}_sg{(specScale == 1f ? "" : $"_{specScale * 100f:0}")}.png";
             if (!File.Exists(assetPath))
             {
                 var spec = new Texture2D(2, 2, TextureFormat.RGBA32, false, false);
@@ -1267,6 +1271,7 @@ namespace Thundergun.Editor
                     for (int x = 0; x < w; x++)
                     {
                         int i = y * w + x;
+                        pixels[i] *= specScale;
                         pixels[i].a = gloss != null ? gloss.GetPixelBilinear((x + 0.5f) / w, (y + 0.5f) / h).r : 0.4f;
                     }
                 }
